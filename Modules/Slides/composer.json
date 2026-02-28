@@ -1,0 +1,30 @@
+{
+    "name": "hadi/slides",
+    "description": "",
+    "authors": [
+        {
+            "name": "Hadi Hilal",
+            "email": "hadi-hilal@hotmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Slides\\": "app/",
+            "Modules\\Slides\\Database\\Factories\\": "database/factories/",
+            "Modules\\Slides\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Slides\\Tests\\": "tests/"
+        }
+    }
+}
