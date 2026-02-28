@@ -23,4 +23,5 @@ yarn-error.log
 .rnd
 .discovery
 theme
-public
+public/admin
+public/vendor/livewire

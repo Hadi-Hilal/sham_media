@@ -1,0 +1,212 @@
+/* ******************************
+:: RTL OVERRIDES
+****************************** */
+
+html[dir="rtl"],
+html[dir="rtl"] body,
+body.rtl {
+    direction: rtl;
+    text-align: right;
+}
+
+
+/* Text alignment helpers */
+.rtl .text-left {
+    text-align: right !important;
+}
+
+.rtl .text-right {
+    text-align: left !important;
+}
+
+/* Float helpers */
+.rtl .float-left {
+    float: right !important;
+}
+
+.rtl .float-right {
+    float: left !important;
+}
+
+/* Spacing helpers (Bootstrap-like) */
+.rtl .ml-auto {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+}
+
+.rtl .mr-auto {
+    margin-right: 0 !important;
+    margin-left: auto !important;
+}
+
+.rtl .ml-0 {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.rtl .ml-1 {
+    margin-left: 0 !important;
+    margin-right: .25rem !important;
+}
+
+.rtl .ml-2 {
+    margin-left: 0 !important;
+    margin-right: .5rem !important;
+}
+
+.rtl .ml-3 {
+    margin-left: 0 !important;
+    margin-right: 1rem !important;
+}
+
+.rtl .ml-4 {
+    margin-left: 0 !important;
+    margin-right: 1.5rem !important;
+}
+
+.rtl .ml-5 {
+    margin-left: 0 !important;
+    margin-right: 3rem !important;
+}
+
+.rtl .mr-0 {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+}
+
+.rtl .mr-1 {
+    margin-right: 0 !important;
+    margin-left: .25rem !important;
+}
+
+.rtl .mr-2 {
+    margin-right: 0 !important;
+    margin-left: .5rem !important;
+}
+
+.rtl .mr-3 {
+    margin-right: 0 !important;
+    margin-left: 1rem !important;
+}
+
+.rtl .mr-4 {
+    margin-right: 0 !important;
+    margin-left: 1.5rem !important;
+}
+
+.rtl .mr-5 {
+    margin-right: 0 !important;
+    margin-left: 3rem !important;
+}
+
+.rtl .pl-0 {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.rtl .pl-1 {
+    padding-left: 0 !important;
+    padding-right: .25rem !important;
+}
+
+.rtl .pl-2 {
+    padding-left: 0 !important;
+    padding-right: .5rem !important;
+}
+
+.rtl .pl-3 {
+    padding-left: 0 !important;
+    padding-right: 1rem !important;
+}
+
+.rtl .pl-4 {
+    padding-left: 0 !important;
+    padding-right: 1.5rem !important;
+}
+
+.rtl .pl-5 {
+    padding-left: 0 !important;
+    padding-right: 3rem !important;
+}
+
+.rtl .pr-0 {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+}
+
+.rtl .pr-1 {
+    padding-right: 0 !important;
+    padding-left: .25rem !important;
+}
+
+.rtl .pr-2 {
+    padding-right: 0 !important;
+    padding-left: .5rem !important;
+}
+
+.rtl .pr-3 {
+    padding-right: 0 !important;
+    padding-left: 1rem !important;
+}
+
+.rtl .pr-4 {
+    padding-right: 0 !important;
+    padding-left: 1.5rem !important;
+}
+
+.rtl .pr-5 {
+    padding-right: 0 !important;
+    padding-left: 3rem !important;
+}
+
+/* Dropdown and menu alignment */
+.rtl .dropdown-menu {
+    text-align: right;
+    left: auto;
+    right: 0;
+}
+
+.rtl .dropdown-menu-right {
+    left: 0;
+    right: auto;
+}
+
+/* Input group direction */
+.rtl .input-group {
+    direction: rtl;
+}
+
+.rtl .input-group > .form-control,
+.rtl .input-group > .custom-select,
+.rtl .input-group > .custom-file {
+    text-align: right;
+}
+
+/* Icons with directional meaning */
+.rtl .fa-angle-right:before {
+    content: "\f104";
+}
+
+.rtl .fa-angle-left:before {
+    content: "\f105";
+}
+
+.button-group a:last-child {
+    margin-right: 10px;
+}
+
+@media (min-width: 992px) {
+    .text-lg-left {
+        text-align: right !important;
+    }
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    padding-right: unset;
+    padding-left: .5rem;
+}
+
+.breadcrumb-item+.breadcrumb-item {
+     padding-left: unset;
+    padding-right: .5rem;
+}
