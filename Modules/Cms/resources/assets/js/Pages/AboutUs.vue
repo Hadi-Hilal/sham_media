@@ -12,7 +12,7 @@
                     <div class="col-12">
                         <!-- Breamcrumb Content -->
                         <div class="breadcrumb-content text-center">
-                            <h2 class="text-white text-uppercase mb-3">{{ trans('About Us') }}</h2>
+                            <h2 class="text-white text-uppercase mb-3 ui-breadcrumb-title">{{ trans('About Us') }}</h2>
                             <ol class="breadcrumb d-flex justify-content-center">
                                 <li class="breadcrumb-item">
                                     <Link class="text-uppercase text-white" :href="route('home')">
@@ -31,67 +31,44 @@
         <!-- ***** About Area Start ***** -->
         <section class="section about-area ptb_50">
             <div class="container">
-                <div class="row justify-content-between align-items-center">
+                <div class="row justify-content-between align-items-center g-4 g-lg-5">
                     <div class="col-12 col-lg-6">
-                        <!-- About Thumb -->
-                        <div class="about-thumb text-center">
-                            <img
-                                v-if="settings.about_us_img1"
-                                :src="storage_path + settings.about_us_img1"
-                                alt="About Sham Media"
-                            >
-                            <img
-                                v-else
-                                :src="asset_path + 'images/about-us/about_thumb_1.jpg'"
-                                alt="About Sham Media"
-                            >
+                        <div class="about-media-wrap">
+                            <div class="about-thumb text-center">
+                                <img
+                                    v-if="settings.about_us_img1"
+                                    :src="storage_path + settings.about_us_img1"
+                                    alt="About Sham Media"
+                                >
+                                <img
+                                    v-else
+                                    :src="asset_path + 'images/about-us/about_thumb_1.jpg'"
+                                    alt="About Sham Media"
+                                >
+                            </div>
                         </div>
                     </div>
                     <div class="col-12 col-lg-6">
-                        <!-- About Content -->
-                        <div class="about-content section-heading text-center text-lg-left pl-md-4 mt-5 mt-lg-0 mb-0">
+                        <div class="about-content section-heading text-center text-lg-left pl-md-4 mt-2 mt-lg-0 mb-0">
                             <h2 class="mb-3">{{ trans("Your Partner In Success") }}</h2>
                             <p>
                                 {{ trans('Sham Media is your ideal destination for providing integrated and innovative solutions in the world of marketing and advertising. We work to achieve your vision through professional services that include high-quality photography and editing, thoughtful digital marketing, and efficient social media campaign management that ensures your digital excellence.') }}
                             </p>
-                            <br>
-                            <p>
+                            <p class="mb-0">
                                 {{ trans('We also provide advanced programming solutions, creative motion graphics designs, and 3D engineering designs that add a unique touch to your projects. Our goal is to enhance your brand identity in a professional manner that reflects your ambitions and achieves the success you deserve.') }}
                             </p>
-                            <!-- Counter Area -->
-                            <div class="couter-area mt-5">
-                                <!-- Single Counter -->
-                                <div class="single-counter d-block d-md-inline-block m-4 m-md-2">
-                                    <div class="counter-inner">
-                                        <!-- Counter Item -->
-                                        <div class="counter-item d-inline-block mb-3">
-                                            <span class="counter color-1 fw-7">{{ settings.happy_clients || 17 }}</span><span class="color-1 fw-7">+</span>
-                                        </div>
-                                    </div>
-                                    <h4 class="text-uppercase fw-7">{{ trans('Happy Clients') }}</h4>
-                                </div>
-                                <!-- Single Counter -->
-                                <div class="single-counter d-block d-md-inline-block m-4 m-md-2">
-                                    <div class="counter-inner">
-                                        <!-- Counter Item -->
-                                        <div class="counter-item d-inline-block mb-3">
-                                            <span class="counter color-2 fw-7">{{ settings.projects_completed || 30 }}</span><span class="color-2 fw-7">+</span>
-                                        </div>
-                                    </div>
-                                    <h4 class="text-uppercase fw-7">{{ trans('Projects Completed') }}</h4>
-                                </div>
-                                <!-- Single Counter -->
-                                <div class="single-counter d-block d-md-inline-block m-4 m-md-2">
-                                    <div class="counter-inner">
-                                        <!-- Counter Item -->
-                                        <div class="counter-item d-inline-block mb-3">
-                                            <span class="counter color-3 fw-7">{{ settings.running_projects || 20 }}</span><span class="color-3 fw-7">+</span>
-                                        </div>
-                                    </div>
-                                    <h4 class="text-uppercase fw-7">{{ trans('Running Projects') }}</h4>
-                                </div>
-                            </div>
                         </div>
+                    </div>
+                </div>
+
+                <div class="row about-stats-row g-3 g-md-4">
+                    <div v-for="stat in aboutStats" :key="stat.label" class="col-12 col-md-4">
+                        <article class="about-stat-card text-center">
+                            <div class="about-stat-value">
+                                <span class="counter">{{ stat.value }}</span><span>+</span>
+                            </div>
+                            <h4>{{ stat.label }}</h4>
+                        </article>
                     </div>
                 </div>
             </div>
@@ -103,7 +80,7 @@
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-12 col-md-10 col-lg-7">
-                        <div class="section-heading text-center">
+                        <div class="section-heading section-heading--about text-center">
                             <h2 class="text-white">{{ trans('What our clients say') }}</h2>
                             <p class="text-white d-none d-sm-block mt-4">
                                 {{ trans('Real feedback from teams we helped grow through design, development, and marketing.') }}
@@ -145,28 +122,30 @@
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-12 col-lg-8 text-center">
-                        <h2 class="mb-4">{{ trans("Start with us now") }}</h2>
-                        <p class="mb-5">
-                            {{ trans("Ready to develop your digital presence? Sham Media team is ready to build an integrated marketing plan that suits your goals and budget. Start your journey now or contact us for a customized consultation.") }}
-                        </p>
-                        <div class="cta-buttons d-flex flex-wrap justify-content-center gap-3">
-                            <Link
-                                :href="route('services.index')"
-                                class="btn btn-primary btn-lg mx-1"
-                                :aria-label="trans('Start your marketing journey')"
-                                :title="trans('Start your marketing journey')"
-                            >
-                                {{ trans("Start your marketing journey") }}
-                                <i :class="locale === 'ar' ? 'fas fa-arrow-left ms-2' : 'fas fa-arrow-right ms-2'"></i>
-                            </Link>
-                            <Link
-                                :href="route('contact-us')"
-                                class="btn btn-outline-secondary btn-lg"
-                                :aria-label="trans('Contact us now')"
-                                :title="trans('Contact us now')"
-                            >
-                                {{ trans("Contact us now") }}
-                            </Link>
+                        <div class="cta-panel">
+                            <h2 class="mb-4">{{ trans("Start with us now") }}</h2>
+                            <p class="mb-5">
+                                {{ trans("Ready to develop your digital presence? Sham Media team is ready to build an integrated marketing plan that suits your goals and budget. Start your journey now or contact us for a customized consultation.") }}
+                            </p>
+                            <div class="cta-buttons d-flex flex-wrap justify-content-center gap-3">
+                                <Link
+                                    :href="route('services.index')"
+                                    class="btn btn-primary btn-lg mx-1"
+                                    :aria-label="trans('Start your marketing journey')"
+                                    :title="trans('Start your marketing journey')"
+                                >
+                                    {{ trans("Start your marketing journey") }}
+                                    <i :class="locale === 'ar' ? 'fas fa-arrow-left ms-2' : 'fas fa-arrow-right ms-2'"></i>
+                                </Link>
+                                <Link
+                                    :href="route('contact-us')"
+                                    class="btn btn-outline-secondary btn-lg"
+                                    :aria-label="trans('Contact us now')"
+                                    :title="trans('Contact us now')"
+                                >
+                                    {{ trans("Contact us now") }}
+                                </Link>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -203,6 +182,21 @@ const testimonials = computed(() => {
 })
 
 const testimonialList = computed(() => testimonials.value.data.slice(0, 3))
+
+const aboutStats = computed(() => [
+    {
+        label: trans('Happy Clients'),
+        value: settings.value.happy_clients || 17,
+    },
+    {
+        label: trans('Projects Completed'),
+        value: settings.value.projects_completed || 30,
+    },
+    {
+        label: trans('Running Projects'),
+        value: settings.value.running_projects || 20,
+    },
+])
 
 const translateField = (value) => {
     if (!value) {
@@ -259,9 +253,113 @@ onMounted(() => {
 </script>
 
 <style scoped>
+.about-area {
+    position: relative;
+}
+
+.about-media-wrap {
+    position: relative;
+}
+
+.about-thumb {
+    border-radius: 0;
+    overflow: visible;
+    border: 0;
+    box-shadow: none;
+}
+
+.about-thumb img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.about-content h2 {
+    font-size: clamp(1.6rem, 1.3rem + 1.15vw, 2.3rem);
+    line-height: 1.2;
+}
+
+.about-content p {
+    font-size: 1rem;
+    line-height: 1.88;
+    color: #4f5d6f;
+}
+
+.about-stats-row {
+    margin-top: clamp(1rem, 1.2vw, 1.5rem);
+}
+
+.about-stat-card {
+    height: 100%;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 10px 8px;
+    box-shadow: none;
+    transition: none;
+}
+
+.about-stat-card:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.about-stat-value {
+    font-size: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem);
+    line-height: 1.1;
+    font-weight: 800;
+    color: #cc3333;
+    margin-bottom: 0.6rem;
+}
+
+.about-stat-card h4 {
+    font-size: 0.92rem;
+    line-height: 1.45;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.section-heading--about {
+    max-width: 780px;
+    margin-inline: auto;
+}
+
+.section-heading--about h2 {
+    font-size: clamp(1.5rem, 1.24rem + 1vw, 2.2rem);
+    line-height: 1.24;
+    margin-bottom: 0.5rem;
+}
+
+.section-heading--about p {
+    font-size: 0.98rem;
+    line-height: 1.82;
+    max-width: 63ch;
+    margin-inline: auto;
+}
 
 .cta-section {
     background: #f9f9f9;
+}
+
+.cta-panel {
+    border: 1px solid rgba(204, 51, 51, 0.16);
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 18px 34px rgba(15, 23, 42, 0.08);
+    padding: clamp(24px, 2.3vw, 38px);
+}
+
+.cta-section h2 {
+    font-size: clamp(1.55rem, 1.3rem + 1vw, 2.25rem);
+    line-height: 1.25;
+}
+
+.cta-section p {
+    font-size: 1rem;
+    line-height: 1.85;
+    max-width: 65ch;
+    margin-inline: auto;
 }
 
 .cta-buttons .btn-primary {
@@ -297,5 +395,34 @@ onMounted(() => {
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
-</style>
 
+@media (max-width: 991.98px) {
+}
+
+@media (max-width: 767.98px) {
+    .about-thumb {
+        border-radius: 0;
+    }
+
+    .about-content,
+    .section-heading--about {
+        text-align: center;
+    }
+
+    .about-stat-card {
+        border-radius: 0;
+        padding: 8px 6px;
+    }
+
+    .cta-panel {
+        border-radius: 18px;
+        padding: 18px;
+    }
+
+    .cta-buttons .btn-primary,
+    .cta-buttons .btn-outline-secondary {
+        width: 100%;
+        margin-inline: 0 !important;
+    }
+}
+</style>

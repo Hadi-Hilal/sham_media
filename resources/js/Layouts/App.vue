@@ -24,14 +24,14 @@
     <!-- WhatsApp Floating Button End -->
 
     <!-- Header area start -->
-    <header id="header">
+    <header id="header" :class="{ 'is-home': isHomeRoute }">
         <nav class="navbar navbar-expand">
             <div class="container-fluid px-3 header">
                 <Link class="navbar-brand" :href="route('home')">
                     <img class="navbar-brand-regular logo" :src="storage_path + settings.white_logo" alt="white logo">
                     <img class="navbar-brand-sticky logo" :src="storage_path + settings.dark_logo" alt="dark logo">
                 </Link>
-                <div class="ml-auto"></div>
+                <div class="header-spacer"></div>
                 <ul class="navbar-nav items">
                     <li class="nav-item" :class="{ active: isActive('home') }">
                         <Link :href="route('home')" class="nav-link" @click="closeMenuModal">{{ trans('Home') }}</Link>
@@ -125,13 +125,13 @@
                     </li>
                 </ul>
                 <ul class="navbar-nav action align-items-center">
-                    <li class="nav-item ml-3 ">
+                    <li class="nav-item lang-switch-item">
                         <a v-if="locale === 'ar'" @click.prevent="switchLocale('en')" href="#"
-                           class=" cursor-pointer">
+                           class="lang-switch-link cursor-pointer">
                             <i class="fa fa-globe mx-1"></i> EN
                         </a>
                         <a v-else-if="locale === 'en'" @click.prevent="switchLocale('ar')" href="#"
-                           class=" cursor-pointer">
+                           class="lang-switch-link cursor-pointer">
                             <i class="fa fa-globe mx-1"></i> AR
                         </a>
                     </li>
@@ -471,6 +471,8 @@ const isActive = (routeName) => {
     return route().current(routeName); // Use route().current() to check if the current route matches the route name
 };
 
+const isHomeRoute = computed(() => route().current('home'))
+
 const COOKIE_CONSENT_KEY = 'cookie_consent_status';
 
 const initCookieBanner = () => {
@@ -627,5 +629,123 @@ onUnmounted(() => {
 <style>
 .navbar-brand .logo {
     max-width: 100px;
+}
+
+#header .navbar {
+    min-height: 84px;
+}
+
+#header .header-spacer {
+    margin-inline-start: auto;
+}
+
+#header .lang-switch-item {
+    margin-inline-start: 0.75rem;
+}
+
+#header .navbar .nav-link {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+}
+
+#header .navbar .dropdown-menu .nav-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+}
+
+.search-title {
+    font-size: clamp(1.45rem, 1.2rem + 1vw, 2.1rem);
+    line-height: 1.25;
+}
+
+.cookie-banner__text {
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+.cookie-banner__btn {
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.footer-area .footer-title {
+    font-size: 1.04rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.footer-area .footer-items p,
+.footer-area .footer-items a,
+.footer-area .footer-items li {
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.copyright-area {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+#header .lang-switch-link {
+    color: inherit;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+#header.is-home .navbar:not(.navbar-sticky) .lang-switch-link {
+    color: #fff;
+}
+
+#header.is-home .navbar:not(.navbar-sticky) .lang-switch-link i {
+    color: inherit;
+}
+
+#header.is-home .navbar.navbar-sticky .lang-switch-link {
+    color: #cc3333;
+}
+
+@media (max-width: 991.98px) {
+    #header .navbar {
+        min-height: 72px;
+    }
+
+    #header .navbar .nav-link {
+        font-size: 0.92rem;
+    }
+
+    .footer-area .footer-title {
+        margin-top: 0.4rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    #header .header {
+        padding-left: 0.65rem !important;
+        padding-right: 0.65rem !important;
+    }
+
+    #header .lang-switch-item {
+        margin-inline-start: 0.5rem;
+    }
+
+    #header .navbar .nav-link {
+        font-size: 0.88rem;
+    }
+
+    .cookie-banner__text {
+        font-size: 0.86rem;
+    }
+
+    .footer-area .footer-items p,
+    .footer-area .footer-items a,
+    .footer-area .footer-items li {
+        font-size: 0.9rem;
+    }
 }
 </style>

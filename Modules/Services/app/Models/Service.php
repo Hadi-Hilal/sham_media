@@ -2,6 +2,7 @@
 
 namespace Modules\Services\Models;
 
+use App\Support\MediaUrl;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\Translatable\HasTranslations;
 
@@ -43,12 +44,6 @@ class Service extends Model
 
     public function getImageLinkAttribute()
     {
-        if ($this->attributes['image']) {
-            $path = asset('storage/'.$this->attributes['image']);
-        } else {
-            $path = asset('images/blank.png');
-        }
-
-        return $path;
+        return MediaUrl::fromStorage($this->attributes['image'] ?? null);
     }
 }

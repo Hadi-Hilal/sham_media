@@ -12,7 +12,7 @@
             <div class="container">
                 <div class="row align-items-center justify-content-between">
                     <div class="col-12">
-                        <div class="breadcrumb-content text-center"><h2 class="text-white text-uppercase mb-3">
+                        <div class="breadcrumb-content text-center"><h2 class="text-white text-uppercase mb-3 ui-breadcrumb-title">
                             {{ trans("Our Services") }}</h2>
                             <ol class="breadcrumb d-flex justify-content-center">
                                 <li class="breadcrumb-item">        <Link :href="route('home')" class="text-uppercase text-white">{{
@@ -45,7 +45,7 @@
                 </div>
                 <div v-if="categories.length" class="row mb-5">
                     <div class="col-12">
-                        <ul class="nav nav-pills clients-tabs flex-wrap gap-2 justify-content-center">
+                        <ul class="nav nav-pills clients-tabs ui-pill-nav flex-wrap gap-2 justify-content-center">
                             <li class="nav-item">
                                 <Link
                                     :href="route('services.index')"
@@ -90,7 +90,7 @@
 
                 <div v-if="services.last_page > 1" class="row">
                     <div class="col-12">
-                        <ul class="pagination justify-content-center">
+                        <ul class="pagination ui-pagination justify-content-center">
                             <li :class="[{ disabled: !pagination.prev }, 'px-1']">
                                 <Link v-if="pagination.prev" :href="pagination.prev" aria-label="Previous">
                                     <i :class="locale === 'ar' ? 'fas fa-arrow-right' : 'fas fa-arrow-left'"></i>
@@ -194,8 +194,6 @@ const pagination = computed(() => {
 </script>
 
 <style scoped>
-
-
 .breadcrumb__area .container {
     position: relative;
     z-index: 2;
@@ -204,36 +202,21 @@ const pagination = computed(() => {
     align-items: center;
 }
 
-.nav-pills :deep(.nav-link) {
-    border: 1px solid rgba(204, 51, 51, 0.25);
-    color: #0f172a;
-    background: #fff;
-    border-radius: 999px;
-    padding: 8px 18px;
-    font-weight: 600;
-    transition: all 0.25s ease;
-    margin: 5px ;
-}
-
-.nav-pills :deep(.nav-link:hover) {
-    border-color: #cc3333;
-    color: #cc3333;
-    box-shadow: 0 8px 20px rgba(204, 51, 51, 0.15);
-}
-
-.nav-pills :deep(.nav-link.active) {
-    background: #cc3333;
-    border-color: #cc3333;
-    color: #fff;
-    box-shadow: 0 12px 24px rgba(204, 51, 51, 0.25);
-}
-
 .services-grid {
     row-gap: 24px;
 }
 
 .section-heading {
-    margin-bottom: 18px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: clamp(1.5rem, 1.18rem + 1vw, 2.15rem);
+}
+
+.section-heading p {
+    font-size: 0.98rem;
+    line-height: 1.8;
 }
 
 :deep(.service-card) {
@@ -256,5 +239,11 @@ const pagination = computed(() => {
 
 :deep(.service-card .readmore i) {
     color: #cc3333;
+}
+
+@media (max-width: 767.98px) {
+    .section-heading p {
+        font-size: 0.92rem;
+    }
 }
 </style>

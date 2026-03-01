@@ -16,7 +16,7 @@
             <div class="container">
                 <div class="row align-items-center justify-content-between">
                     <div class="col-12">
-                        <div class="breadcrumb-content text-center"><h2 class="text-white text-uppercase mb-3">
+                        <div class="breadcrumb-content text-center"><h2 class="text-white text-uppercase mb-3 ui-breadcrumb-title">
                             {{ getServiceTitle(service) }}</h2>
                             <ol class="breadcrumb d-flex justify-content-center">
                                 <li class="breadcrumb-item">
@@ -65,8 +65,10 @@
                                         class="feature"
                                         :style="{ animationDelay: `${index * 0.1}s` }"
                                     >
-                                        <i :class="feature.icon || 'fas fa-check-circle'"></i>
-                                        <h3>{{ getFeatureTitle(feature) }}</h3>
+                                        <div class="feature__head">
+                                            <i :class="feature.icon || 'fas fa-check-circle'"></i>
+                                            <h3>{{ getFeatureTitle(feature) }}</h3>
+                                        </div>
                                         <p v-if="getFeatureDescription(feature)">
                                             {{ getFeatureDescription(feature) }}
                                         </p>
@@ -138,9 +140,13 @@
 
 
                 <div v-if="relatedProjects.length" class="portfolio-details-righ-widget mb-30 ">
-                    <h3 class="mb-5">{{ trans('Related Projects') }}:</h3>
-                    <div class="row">
-                        <div v-for="item in relatedProjects" :key="item.id" class="service-client-item mb-15 col-4">
+                    <h3 class="mb-5 service-section-title">{{ trans('Related Projects') }}:</h3>
+                    <div class="row related-projects-grid">
+                        <div
+                            v-for="item in relatedProjects"
+                            :key="item.id"
+                            class="service-client-item related-project-item mb-15 col-12 col-sm-6 col-lg-4"
+                        >
                             <RelatedItem
                                 :item="item"
                                 route-name="projects.show"
@@ -159,13 +165,13 @@
         <section
             v-if="pricingPlans.length"
             id="pricing"
-            class="section price-plan-area bg-grey overflow-hidden ptb_50"
+            class="section price-plan-area service-pricing-area bg-grey overflow-hidden ptb_50"
         >
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-12 col-md-10 col-lg-7">
-                        <div class="section-heading text-center">
-                            <h2>{{ trans('Service Pricing') }}</h2>
+                        <div class="section-heading service-pricing-heading text-center">
+                            <h2 class="service-section-title text-center">{{ trans('Service Pricing') }}</h2>
                             <p class="d-none d-sm-block mt-4">
                                 {{ trans('Choose the plan that fits your needs and budget.') }}
                             </p>
@@ -181,7 +187,7 @@
                             <div
                                 v-for="(plan, index) in pricingPlans"
                                 :key="plan.id"
-                                class="col-12 col-md-4 mt-4 mt-md-0"
+                                class="col-12 col-md-6 col-xl-4 mt-4 mt-md-0 d-flex"
                             >
                                 <div
                                     :class="[
@@ -191,10 +197,11 @@
                                         'hover-top',
                                         'text-center',
                                         'p-5',
+                                        'service-pricing-card',
                                         plan.is_recommended ? 'active' : '',
                                     ]"
                                 >
-                                    <div class="plan-title mb-2 mb-sm-3">
+                                    <div class="plan-title service-pricing-card__title mb-2 mb-sm-3">
                                         <h3 class="mb-2">
                                             {{ getPricingTitle(plan) }}
                                             <sup v-if="!!plan.is_recommended">
@@ -211,7 +218,7 @@
                                             {{ formatBillingCycle(plan.billing_cycle) }}
                                         </sub>
                                     </div>
-                                    <div v-if="plan.features && plan.features.length" class="plan-description">
+                                    <div v-if="plan.features && plan.features.length" class="plan-description service-pricing-card__features">
                                         <ul class="plan-features">
                                             <li
                                                 v-for="feature in plan.features"
@@ -228,7 +235,7 @@
                                             </li>
                                         </ul>
                                     </div>
-                                    <div class="plan-button">
+                                    <div class="plan-button service-pricing-card__action">
                                         <a :href="getWhatsAppLink(plan)"
                                            target="_blank"
                                            rel="noopener noreferrer"
@@ -258,9 +265,13 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="related-blogs mt-20 mt-xs-10">
-                            <h3 class="mb-5">{{ trans('Related Services') }}:</h3>
-                            <div class="row">
-                                <div v-for="item in relatedServices" :key="item.id" class="col-md-4 mb-30">
+                            <h3 class="mb-5 service-section-title">{{ trans('Related Services') }}:</h3>
+                            <div class="row related-services-grid">
+                                <div
+                                    v-for="item in relatedServices"
+                                    :key="item.id"
+                                    class="col-12 col-sm-6 col-lg-4 mb-30 related-services-item"
+                                >
                                     <ServiceCard :service="item"/>
                                 </div>
                             </div>
@@ -283,7 +294,7 @@ import SeoHead from '@/Components/SeoHead.vue'
 const page = usePage()
 const trans = (key) => page.props.translations[key] || key;
 const seo = computed(() => page.props.seo)
-const settings = computed(() => page.props.seo)
+const settings = computed(() => page.props.settings || {})
 const pricingPlans = computed(() => page.props.pricingPlans || [])
 
 const breadcrumbStyle = computed(() => service.value?.image_link ? {backgroundImage: `url('${service.value.image_link}')`} : null)
@@ -460,7 +471,7 @@ const getWhatsAppLink = (plan) => {
 
 
 .service-details__body {
-    padding: 28px 26px 30px;
+    padding: clamp(20px, 2.4vw, 34px) clamp(18px, 2.2vw, 34px);
 }
 
 [dir="rtl"] .service-details__body {
@@ -469,26 +480,80 @@ const getWhatsAppLink = (plan) => {
 
 
 .service-details__title {
-    font-size: 30px;
-    line-height: 1.2;
-    margin-bottom: 14px;
+    font-size: clamp(1.55rem, 1.25rem + 1.28vw, 2.2rem);
+    line-height: 1.25;
+    margin-bottom: 0.6rem;
+    letter-spacing: 0;
+    text-wrap: balance;
 }
 
 .service-details__excerpt {
-    font-size: 15px;
+    font-size: 1.03rem;
     color: #4a5764;
-    margin-bottom: 18px;
+    margin-bottom: 1rem;
+    line-height: 1.9;
+    max-width: 72ch;
+    text-wrap: pretty;
+}
+
+.service-details__content {
+    color: #1e293b;
+}
+
+.service-details__content :deep(*) {
+    letter-spacing: 0;
+}
+
+.service-details__content :deep(h1),
+.service-details__content :deep(h2),
+.service-details__content :deep(h3),
+.service-details__content :deep(h4) {
+    margin-top: 1.1em;
+    margin-bottom: 0.45em;
+    line-height: 1.32;
+    color: #0f172a;
+    text-wrap: balance;
+}
+
+.service-details__content :deep(h2) {
+    font-size: clamp(1.32rem, 1.15rem + 0.74vw, 1.78rem);
+}
+
+.service-details__content :deep(h3) {
+    font-size: clamp(1.14rem, 1.04rem + 0.45vw, 1.38rem);
 }
 
 .service-details__content :deep(p) {
-    margin-bottom: 12px;
+    margin-bottom: 0.8rem;
     color: #1e293b;
+    font-size: 1rem;
+    line-height: 1.95;
+    text-wrap: pretty;
 }
 
 .service-details__content :deep(ul),
 .service-details__content :deep(ol) {
     padding-left: 20px;
-    margin-bottom: 16px;
+    margin-bottom: 0.95rem;
+}
+
+.service-details__content :deep(li) {
+    font-size: 0.98rem;
+    line-height: 1.9;
+    margin-bottom: 0.3rem;
+}
+
+.service-details__content :deep(strong) {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.service-details__content :deep(blockquote) {
+    margin: 1rem 0;
+    padding: 0.8rem 1rem;
+    border-inline-start: 3px solid rgba(204, 51, 51, 0.45);
+    background: rgba(204, 51, 51, 0.06);
+    border-radius: 8px;
 }
 
 [dir="rtl"] .service-details__content :deep(ul),
@@ -619,55 +684,193 @@ const getWhatsAppLink = (plan) => {
 .features {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-    margin-bottom: 34px;
+    gap: 16px;
+    margin-bottom: 22px;
 }
 
 .feature {
     background: var(--surface, #ffffff);
     border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
     border-radius: 16px;
-    padding: 18px;
+    padding: 18px 16px;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
     animation: rise 0.7s ease both;
 }
 
-.feature svg {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    display: inline-grid;
-    place-items: center;
-    color: #cc3333;
-
-    margin: 0 0 0 8px;
-    vertical-align: middle;
-    font-size: 18px;
+.feature__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0.15rem;
 }
 
-[dir="rtl"] .feature svg {
-    margin: 0 8px 0 0;
+.feature i {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #cc3333;
+    background: rgba(204, 51, 51, 0.12);
+    font-size: 1rem;
+    flex: 0 0 auto;
 }
 
 .feature h3 {
-    display: inline-block;
-    margin: 0 10px;
-    font-size: 18px;
-    line-height: 42px;
-    vertical-align: middle;
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.4;
     font-weight: 600;
 }
 
 .feature p {
-    margin: 12px 0 0;
+    margin: 0.55rem 0 0;
     color: var(--muted, #64748b);
-    font-size: 14px;
-    line-height: 1.8;
+    font-size: 0.94rem;
+    line-height: 1.85;
 }
 
 .feature:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 24px rgba(20, 49, 27, 0.13);
+}
+
+.service-section-title {
+    font-size: clamp(1.28rem, 1.12rem + 0.76vw, 1.8rem);
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-wrap: balance;
+}
+
+.service-pricing-area {
+    position: relative;
+}
+
+.service-pricing-heading {
+    max-width: 740px;
+    margin-inline: auto;
+}
+
+.service-pricing-heading p {
+    max-width: 60ch;
+    margin-inline: auto;
+    line-height: 1.85;
+}
+
+.price-plan-wrapper {
+    row-gap: 1.1rem;
+}
+
+.service-pricing-card {
+    width: 100%;
+    border-radius: 22px;
+    border: 1px solid rgba(204, 51, 51, 0.15);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+    padding: 1.5rem 1.2rem !important;
+    display: flex;
+    flex-direction: column;
+    text-align: start !important;
+}
+
+.service-pricing-card.active {
+    transform: translateY(-2px);
+}
+
+.service-pricing-card__title h3 {
+    font-size: clamp(1.15rem, 1.03rem + 0.5vw, 1.46rem);
+    line-height: 1.35;
+    margin-bottom: 0.45rem !important;
+}
+
+.service-pricing-card__title p {
+    font-size: 0.93rem;
+    line-height: 1.7;
+    margin-bottom: 0;
+    color: #596579;
+}
+
+.service-pricing-card .plan-price {
+    margin: 0.35rem 0 0.5rem;
+    padding-bottom: 0.4rem !important;
+}
+
+.service-pricing-card .plan-price .h1 {
+    font-size: clamp(1.75rem, 1.45rem + 1.3vw, 2.55rem);
+    line-height: 1.1;
+}
+
+.service-pricing-card .validity {
+    font-size: 0.86rem;
+    margin-inline-start: 0.25rem;
+}
+
+.service-pricing-card__features {
+    flex: 1 1 auto;
+}
+
+.service-pricing-card__features .plan-features {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.service-pricing-card__features .plan-features li {
+    padding-block: 0.45rem !important;
+    font-size: 0.94rem;
+    line-height: 1.7;
+    border-bottom: 1px dashed rgba(15, 23, 42, 0.08);
+}
+
+.service-pricing-card__features .plan-features li:last-child {
+    border-bottom: 0;
+}
+
+.service-pricing-card__features .plan-features li i {
+    width: 18px;
+    text-align: center;
+}
+
+.service-pricing-card__action {
+    margin-top: 0.7rem;
+}
+
+.service-pricing-card__action .btn {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.93rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+[dir="rtl"] .service-pricing-card {
+    text-align: right !important;
+}
+
+.related-projects-grid,
+.related-services-grid {
+    --bs-gutter-x: 1rem;
+    --bs-gutter-y: 1rem;
+}
+
+.related-project-item,
+.related-services-item {
+    display: flex;
+    margin-bottom: 0 !important;
+}
+
+.related-project-item :deep(.related-item-card),
+.related-services-item :deep(.service-card) {
+    width: 100%;
+    height: 100%;
+}
+
+.related-services-item :deep(.service-card__panel) {
+    width: 100%;
 }
 
 @keyframes rise {
@@ -685,6 +888,15 @@ const getWhatsAppLink = (plan) => {
     .features {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    .service-details__title {
+        font-size: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
+    }
+
+    .service-pricing-card {
+        border-radius: 18px;
+        padding: 1.25rem 1rem !important;
+    }
 }
 
 @media (max-width: 768px) {
@@ -693,18 +905,89 @@ const getWhatsAppLink = (plan) => {
     }
 
     .feature i {
-        width: 38px;
-        height: 38px;
-        font-size: 16px;
+        width: 36px;
+        height: 36px;
+        font-size: 0.92rem;
     }
 
     .feature h3 {
-        font-size: 16px;
-        line-height: 38px;
+        font-size: 0.98rem;
+        line-height: 1.38;
     }
 
     .feature p {
-        font-size: 13px;
+        font-size: 0.89rem;
+    }
+
+    .service-details__excerpt,
+    .service-details__content :deep(p),
+    .service-details__content :deep(li) {
+        font-size: 0.95rem;
+    }
+
+    .related-projects-grid,
+    .related-services-grid {
+        --bs-gutter-x: 0.85rem;
+        --bs-gutter-y: 0.85rem;
+    }
+
+    .related-project-item :deep(.related-item-card) {
+        border-radius: 14px;
+        padding: 14px !important;
+    }
+
+    .related-project-item :deep(.service-card__icon-img) {
+        width: 120px;
+        height: 82px;
+    }
+
+    .related-project-item :deep(h3) {
+        font-size: 0.98rem;
+        line-height: 1.45;
+        margin-block: 0.7rem !important;
+    }
+
+    .related-project-item :deep(.service-card__desc) {
+        min-height: 0;
+        font-size: 0.89rem;
+        line-height: 1.7;
+    }
+
+    .related-project-item :deep(.related-item__meta) {
+        font-size: 0.83rem;
+        line-height: 1.6;
+        gap: 2px;
+    }
+
+    .related-project-item :deep(.service-card__btn),
+    .related-services-item :deep(.service-card__btn) {
+        width: 100%;
+        justify-content: center;
+        padding: 8px 12px;
+        font-size: 0.87rem;
+    }
+
+    .related-services-item :deep(.service-card__panel) {
+        border-radius: 14px;
+        padding: 16px !important;
+    }
+
+    .related-services-item :deep(.service-card__icon),
+    .related-services-item :deep(.service-card__icon-img) {
+        width: 96px;
+        height: 96px;
+    }
+
+    .related-services-item :deep(h3) {
+        font-size: 1rem;
+        line-height: 1.4;
+        margin-block: 0.7rem !important;
+    }
+
+    .related-services-item :deep(.service-card__desc) {
+        min-height: 0;
+        font-size: 0.9rem;
+        line-height: 1.75;
     }
 }
 </style>

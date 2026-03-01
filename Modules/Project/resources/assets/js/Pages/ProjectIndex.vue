@@ -10,7 +10,7 @@
                 <div class="row align-items-center justify-content-between">
                     <div class="col-12">
                         <div class="breadcrumb-content text-center">
-                            <h2 class="text-white text-uppercase mb-3">{{ trans("Our Projects") }}</h2>
+                            <h2 class="text-white text-uppercase mb-3 ui-breadcrumb-title">{{ trans("Our Projects") }}</h2>
                             <ol class="breadcrumb d-flex justify-content-center">
                                 <li class="breadcrumb-item">
                                     <Link class="text-uppercase text-white" :href="route('home')">
@@ -30,7 +30,7 @@
             <div class="container">
                 <div v-if="serviceFilters.length" class="row mb-5">
                     <div class="col-12">
-                        <ul class="nav nav-pills clients-tabs flex-wrap gap-2 justify-content-center">
+                        <ul class="nav nav-pills clients-tabs ui-pill-nav flex-wrap gap-2 justify-content-center">
                             <li class="nav-item">
                                 <button
                                     type="button"
@@ -62,27 +62,29 @@
                         </ul>
                     </div>
                 </div>
-                <div class="row">
+                <div class="row project-grid">
                     <template v-if="projects.data && projects.data.length">
                         <div
-                            v-for="(project, index) in projects.data"
+                            v-for="project in projects.data"
                             :key="project.id"
-                            :class="['col-12', 'col-md-6', 'col-lg-4', index % 3 !== 2 ? 'res-margin' : '']"
+                            class="col-12 col-md-6 col-lg-4 project-grid__col"
                         >
                             <!-- Single Case Studies -->
                             <div class="single-case-studies">
                                 <!-- Case Studies Thumb -->
-                                <Link :href="route('projects.show', project.slug)">
+                                <Link :href="route('projects.show', project.slug)" class="project-card__thumb">
                                     <img :src="project.image_link" :alt="translateField(project.title)">
                                 </Link>
-                                <!-- Case Studies Overlay -->
-                                <Link :href="route('projects.show', project.slug)" class="case-studies-overlay">
-                                    <!-- Overlay Text -->
-                                    <span class="overlay-text text-center p-3">
-                                        <h3 class="text-white mb-3">{{ truncate(translateField(project.title), 50) }}</h3>
-                                        <p class="text-white">{{ truncate(translateField(project.description), 75) }}</p>
-                                    </span>
-                                </Link>
+                                <div class="project-card__body">
+                                    <h3 class="project-card__title mb-2">
+                                        <Link :href="route('projects.show', project.slug)">
+                                            {{ truncate(translateField(project.title), 55) }}
+                                        </Link>
+                                    </h3>
+                                    <p v-if="translateField(project.description)" class="project-card__desc mb-0">
+                                        {{ truncate(translateField(project.description), 95) }}
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </template>
@@ -101,7 +103,7 @@
                 <div v-if="projects.last_page > 1" class="row">
                     <div class="col-12">
                         <!-- Pagination -->
-                        <ul class="pagination justify-content-center">
+                        <ul class="pagination ui-pagination justify-content-center">
                             <li :class="['px-1', !pagination.prev ? 'disabled' : '']">
                                 <Link
                                     v-if="pagination.prev"
@@ -242,44 +244,123 @@ const pagination = computed(() => {
 </script>
 
 <style scoped>
-.res-margin {
-    margin-bottom: 30px;
+.project-grid {
+    --bs-gutter-x: 1rem;
+    --bs-gutter-y: 1.9rem;
 }
 
-@media (max-width: 991px) {
-    .res-margin {
-        margin-bottom: 30px;
+.project-grid__col {
+    margin-bottom: 1.9rem;
+}
+
+@media (max-width: 767.98px) {
+    .project-grid {
+        --bs-gutter-y: 1.35rem;
+    }
+
+    .project-grid__col {
+        margin-bottom: 1.35rem;
     }
 }
 
-@media (max-width: 767px) {
-    .res-margin {
-        margin-bottom: 30px;
-    }
+.breadcrumb-content h2 {
+    margin-bottom: 0.5rem;
 }
 
-.nav-pills :deep(.nav-link) {
-    border: 1px solid rgba(204, 51, 51, 0.25);
-    color: #0f172a;
+.single-case-studies {
+    height: 100%;
     background: #fff;
-    border-radius: 999px;
-    padding: 8px 18px;
-    font-weight: 600;
-    transition: all 0.25s ease;
-    margin: 5px ;
+    border: 1px solid rgba(204, 51, 51, 0.12);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.nav-pills :deep(.nav-link:hover) {
-    border-color: #cc3333;
+.single-case-studies:hover {
+    transform: translateY(-4px);
+    border-color: rgba(204, 51, 51, 0.28);
+    box-shadow: 0 18px 32px rgba(15, 23, 42, 0.12);
+}
+
+.project-card__thumb {
+    display: block;
+}
+
+.project-card__thumb img {
+    width: 100%;
+    height: 225px;
+    object-fit: cover;
+    display: block;
+    filter: none !important;
+    -webkit-filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+.single-case-studies:hover .project-card__thumb img,
+.single-case-studies:active .project-card__thumb img,
+.single-case-studies:focus-within .project-card__thumb img {
+    filter: none !important;
+    -webkit-filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+.project-card__body {
+    padding: 14px 14px 16px;
+}
+
+.project-card__title {
+    font-size: 1.06rem;
+    line-height: 1.4;
+    margin: 0;
+    min-height: calc(1.4em * 2);
+}
+
+.project-card__title a {
+    color: #111827;
+    text-decoration: none;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.project-card__title a:hover {
     color: #cc3333;
-    box-shadow: 0 8px 20px rgba(204, 51, 51, 0.15);
 }
 
-.nav-pills :deep(.nav-link.active) {
-    background: #cc3333;
-    border-color: #cc3333;
-    color: #fff;
-    box-shadow: 0 12px 24px rgba(204, 51, 51, 0.25);
+.project-card__desc {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: #5b6678;
+    min-height: calc(1.75em * 3);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+@media (max-width: 767.98px) {
+    .project-card__thumb img {
+        height: 205px;
+    }
+
+    .project-card__body {
+        padding: 12px 12px 14px;
+    }
+
+    .project-card__title {
+        font-size: 0.98rem;
+        min-height: calc(1.4em * 2);
+    }
+
+    .project-card__desc {
+        font-size: 0.88rem;
+        line-height: 1.7;
+        min-height: calc(1.7em * 3);
+    }
 }
 
 </style>

@@ -77,6 +77,8 @@ class HomeController extends Controller
                     return [
                         'id' => $project->id,
                         'title' => $project->title,
+                        'description' => $project->description,
+                        'content' => $project->content,
                         'slug' => $project->slug,
                         'image_link' => $project->image_link,
                         'service' => $service ? [

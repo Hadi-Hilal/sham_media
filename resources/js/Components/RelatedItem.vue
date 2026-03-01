@@ -186,4 +186,41 @@ const truncate = (text, length = 120) => {
     color: #2b2b2b;
     margin-right: 6px;
 }
+
+@media (max-width: 767.98px) {
+    .related-item-card {
+        border-radius: 14px;
+        padding: 14px !important;
+    }
+
+    .service-card__icon-img {
+        width: 120px;
+        height: 82px;
+    }
+
+    .related-item-card h3 {
+        font-size: 0.98rem;
+        line-height: 1.45;
+        margin-block: 0.7rem !important;
+    }
+
+    .service-card__desc {
+        font-size: 0.9rem;
+        line-height: 1.72;
+        min-height: 0;
+    }
+
+    .related-item__meta {
+        font-size: 0.83rem;
+        line-height: 1.6;
+    }
+
+    .service-card__btn {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        padding: 9px 12px;
+        font-size: 0.87rem;
+    }
+}
 </style>

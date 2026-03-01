@@ -54,18 +54,29 @@
                        class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1">
                         <i class="bi bi-pencil-fill fs-3"></i>
                     </a>
-                    <form action="{{route('admin.services.features.destroy', [$service->id, $feature->id])}}"
-                          method="POST" class="d-inline">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="btn btn-icon btn-bg-light btn-active-color-danger btn-sm"
-                                onclick="return confirm('{{__('Are you sure?')}}')">
-                            <i class="bi bi-trash-fill fs-3"></i>
-                        </button>
-                    </form>
+                    <button
+                        type="submit"
+                        form="delete-feature-{{$feature->id}}"
+                        class="btn btn-icon btn-bg-light btn-active-color-danger btn-sm"
+                        onclick="return confirm('{{__('Are you sure?')}}')"
+                    >
+                        <i class="bi bi-trash-fill fs-3"></i>
+                    </button>
                 </td>
             </tr>
         @endforeach
         </tbody>
     </x-admin.table>
+
+    @foreach($features as $feature)
+        <form
+            id="delete-feature-{{$feature->id}}"
+            action="{{route('admin.services.features.destroy', [$service->id, $feature->id])}}"
+            method="POST"
+            class="d-none"
+        >
+            @csrf
+            @method('DELETE')
+        </form>
+    @endforeach
 </x-admin-layout>

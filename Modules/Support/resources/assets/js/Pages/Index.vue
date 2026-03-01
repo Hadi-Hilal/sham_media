@@ -8,7 +8,7 @@
                 <div class="row align-items-center justify-content-between">
                     <div class="col-12">
                         <div class="breadcrumb-content text-center">
-                            <h2 class="text-white text-uppercase mb-3">{{ trans("Contact Us") }}</h2>
+                            <h2 class="text-white text-uppercase mb-3 ui-breadcrumb-title">{{ trans("Contact Us") }}</h2>
                             <ol class="breadcrumb d-flex justify-content-center">
                                 <li class="breadcrumb-item">
                                     <Link class="text-uppercase text-white" :href="route('home')">{{ trans("Home") }}</Link>
@@ -892,6 +892,16 @@ onBeforeUnmount(() => {
     height: 100%;
 }
 
+.section-heading h2 {
+    font-size: clamp(1.45rem, 1.24rem + 0.9vw, 2.05rem);
+    line-height: 1.25;
+}
+
+.section-heading p {
+    font-size: 0.98rem;
+    line-height: 1.85;
+}
+
 .contact-form .form-group {
     margin-bottom: 20px;
 }
@@ -901,6 +911,7 @@ onBeforeUnmount(() => {
     color: var(--theme-color-text-strong, #2b2b2b);
     margin-bottom: 8px;
     display: block;
+    font-size: 0.9rem;
 }
 
 .contact-form .form-control {
@@ -908,7 +919,7 @@ onBeforeUnmount(() => {
     padding: 12px 18px;
     border: 1px solid var(--theme-color-border, #e5e7eb);
     border-radius: 8px;
-    font-size: 15px;
+    font-size: 0.97rem;
     transition: all 0.3s ease;
     background-color: var(--theme-color-surface, #ffffff);
     color: var(--theme-color-text, #111111);
@@ -1170,7 +1181,7 @@ onBeforeUnmount(() => {
 
 .modal-title {
     margin: 0;
-    font-size: 20px;
+    font-size: 1.2rem;
     font-weight: 600;
     color: #333;
 }

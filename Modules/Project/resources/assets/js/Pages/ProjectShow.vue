@@ -13,7 +13,7 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="breadcrumb-content text-center">
-                            <h2 class="text-white text-uppercase mb-3 breadcrumb-title">{{ projectTitle }}</h2>
+                            <h2 class="text-white text-uppercase mb-3 breadcrumb-title ui-breadcrumb-title">{{ projectTitle }}</h2>
                             <ol class="breadcrumb d-flex justify-content-center flex-wrap">
                                 <li class="breadcrumb-item">
                                     <Link class="text-uppercase text-white" :href="route('home')">{{ trans("Home") }}</Link>
@@ -298,6 +298,31 @@ onMounted(() => {
     display: flex;
     flex-direction: column;
     padding: 1.5rem;
+}
+
+.digimax-blog .meta-info,
+.digimax-blog .meta-info li,
+.digimax-blog .meta-info a {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.blog-details .blog-title {
+    font-size: clamp(1.3rem, 1.12rem + 0.85vw, 1.85rem);
+    line-height: 1.3;
+}
+
+.blog-content-text :deep(p),
+.blog-content-text :deep(li) {
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.blog-content-text :deep(h2),
+.blog-content-text :deep(h3) {
+    margin-top: 1.2em;
+    margin-bottom: 0.55em;
+    line-height: 1.3;
 }
 
 .blog-thumb {

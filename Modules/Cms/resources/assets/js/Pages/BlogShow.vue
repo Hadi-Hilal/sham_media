@@ -21,7 +21,7 @@
                     <div class="col-12">
                         <!-- Breamcrumb Content -->
                         <div class="breadcrumb-content text-center">
-                            <h2 class="text-white text-uppercase mb-3">{{ getBlogTitle(blog) }}</h2>
+                            <h2 class="text-white text-uppercase mb-3 ui-breadcrumb-title">{{ getBlogTitle(blog) }}</h2>
                             <ol class="breadcrumb d-flex justify-content-center">
                                 <li class="breadcrumb-item">
                                     <Link class="text-uppercase text-white" :href="route('home')">
@@ -350,5 +350,35 @@ const handleSearch = () => {
 
 .single-blog:hover {
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.digimax-blog .meta-info,
+.digimax-blog .meta-info li,
+.digimax-blog .meta-info a {
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.blog-details .blog-title {
+    font-size: clamp(1.28rem, 1.1rem + 0.82vw, 1.8rem);
+    line-height: 1.3;
+}
+
+.blog-content-text :deep(p),
+.blog-content-text :deep(li) {
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.blog-content-text :deep(h2),
+.blog-content-text :deep(h3) {
+    line-height: 1.3;
+    margin-top: 1.15em;
+    margin-bottom: 0.55em;
+}
+
+.widget-items h6 {
+    font-size: 0.95rem;
+    line-height: 1.45;
 }
 </style>

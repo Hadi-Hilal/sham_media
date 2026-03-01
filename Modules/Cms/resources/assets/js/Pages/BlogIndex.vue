@@ -12,7 +12,7 @@
                     <div class="col-12">
                         <!-- Breamcrumb Content -->
                         <div class="breadcrumb-content text-center">
-                            <h2 class="text-white text-uppercase mb-3 breadcrumb-title">{{ trans("Blogs") }}</h2>
+                            <h2 class="text-white text-uppercase mb-3 breadcrumb-title ui-breadcrumb-title">{{ trans("Blogs") }}</h2>
                             <ol class="breadcrumb d-flex justify-content-center flex-wrap">
                                 <li class="breadcrumb-item">
                                     <Link class="text-uppercase text-white" :href="route('home')">
@@ -34,7 +34,7 @@
                 <div v-if="categories.length" class="row mb-4 mb-md-5">
                     <div class="col-12">
                         <div class="category-tabs-wrapper">
-                            <ul class="nav nav-pills clients-tabs flex-wrap gap-2 justify-content-center category-tabs">
+                            <ul class="nav nav-pills clients-tabs ui-pill-nav flex-wrap gap-2 justify-content-center category-tabs">
                             <li class="nav-item">
                                 <Link
                                     :href="route('blogs.index')"
@@ -113,7 +113,7 @@
                 <div v-if="blogs.last_page > 1" class="row mt-4">
                     <div class="col-12">
                         <!-- Pagination -->
-                        <ul class="pagination justify-content-center flex-wrap">
+                        <ul class="pagination ui-pagination justify-content-center flex-wrap">
                             <li :class="['px-1', !pagination.prev ? 'disabled' : '']">
                                 <Link
                                     v-if="pagination.prev"
@@ -339,30 +339,19 @@ const pagination = computed(() => {
     min-width: min-content;
 }
 
-.nav-pills :deep(.nav-link) {
-    border: 1px solid rgba(204, 51, 51, 0.25);
-    color: #0f172a;
-    background: #fff;
-    border-radius: 999px;
-    padding: 8px 18px;
-    font-weight: 600;
-    transition: all 0.25s ease;
+.category-tabs :deep(.nav-link) {
     white-space: nowrap;
-    font-size: 14px;
-      margin: 5px ;
+    margin: 5px;
 }
 
-.nav-pills :deep(.nav-link:hover) {
-    border-color: #cc3333;
-    color: #cc3333;
-    box-shadow: 0 8px 20px rgba(204, 51, 51, 0.15);
+.single-blog .blog-title {
+    font-size: 1.12rem;
+    line-height: 1.35;
 }
 
-.nav-pills :deep(.nav-link.active) {
-    background: #cc3333;
-    border-color: #cc3333;
-    color: #fff;
-    box-shadow: 0 12px 24px rgba(204, 51, 51, 0.25);
+.single-blog .blog-content p {
+    font-size: 0.94rem;
+    line-height: 1.75;
 }
 
 .blog-btn:hover {
@@ -430,11 +419,6 @@ const pagination = computed(() => {
         gap: 0.5rem !important;
     }
 
-    .nav-pills :deep(.nav-link) {
-        padding: 6px 14px;
-        font-size: 13px;
-    }
-
     .blog-content {
         padding: 1rem;
     }
@@ -493,12 +477,6 @@ const pagination = computed(() => {
         justify-content: flex-start !important;
         flex-wrap: nowrap;
         gap: 0.5rem;
-    }
-
-    .nav-pills :deep(.nav-link) {
-        padding: 5px 12px;
-        font-size: 12px;
-        white-space: nowrap;
     }
 
     .blog-content {

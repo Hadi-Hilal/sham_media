@@ -20,10 +20,10 @@ Route::prefix('services')->name('services.')->group(function () {
         Route::get('/', [ServiceFeatureController::class, 'index'])->name('index');
         Route::get('create', [ServiceFeatureController::class, 'create'])->name('create');
         Route::post('store', [ServiceFeatureController::class, 'store'])->name('store');
+        Route::delete('delete-multi', [ServiceFeatureController::class, 'deleteMulti'])->name('deleteMulti');
         Route::get('{feature}/edit', [ServiceFeatureController::class, 'edit'])->name('edit');
         Route::put('{feature}/update', [ServiceFeatureController::class, 'update'])->name('update');
         Route::delete('{feature}/destroy', [ServiceFeatureController::class, 'destroy'])->name('destroy');
-        Route::delete('delete-multi', [ServiceFeatureController::class, 'deleteMulti'])->name('deleteMulti');
     });
 });
 
